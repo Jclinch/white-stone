@@ -1,76 +1,51 @@
-// File: components/Compliance.tsx
 "use client";
+
 import { motion } from "framer-motion";
-import Image from "next/image";
-import ComplianceSEO from "./seo/ComplianceSEO";
+
+const compliancePoints = [
+  "AML/KYC Standards under the Bank Secrecy Act (BSA)",
+  "OFAC Sanctions Screening",
+  "Transaction Monitoring & SAR Filing",
+  "State-Level Money Transmitter Licensing (as applicable)",
+  "FBO Account Structuring & Reporting in line with U.S. banking expectations",
+];
 
 export default function Compliance() {
-  const compliancePoints = [
-    "AML/KYC Standards under the Bank Secrecy Act (BSA)",
-    "OFAC Sanctions Screening",
-    "Transaction Monitoring & SAR Filing",
-    "State-Level Money Transmitter Licensing (as applicable)",
-    "FBO Account Structuring & Reporting in line with U.S. banking expectations",
-  ];
-
   return (
-    <>
-      {/* ✅ SEO component for this section */}
-      <ComplianceSEO />
+    <section id="compliance" className="bg-[#0b1c32] px-5 py-20 text-white sm:py-24">
+      <div className="mx-auto max-w-6xl text-center">
+        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#5ca0ff]">
+          Compliance
+        </p>
+        <h2 className="mx-auto mt-3 max-w-[340px] text-[24px] font-semibold leading-[1.12] text-white sm:max-w-4xl sm:text-[38px]">
+          Transparency. Security. Regulatory Confidence.
+        </h2>
+        <p className="mx-auto mt-6 max-w-3xl text-[12px] leading-6 text-[#d7e1ef] sm:text-[13px]">
+          As a FinCEN-registered MSB, White Stone Corp ensures compliance with
+          U.S. regulatory frameworks and banking expectations. Our
+          compliance-first approach guarantees that banks, regulators, and
+          clients trust our infrastructure.
+        </p>
 
-      <section
-        id="compliance"
-        className="relative py-24 text-white overflow-hidden"
-      >
-        {/* Background Image */}
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/compliance1.jpg"
-            alt="Compliance Background"
-            fill
-            className="object-cover"
-            priority
-          />
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-black/70"></div>
+        <div className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-4">
+          {compliancePoints.map((point, index) => (
+            <motion.article
+              key={point}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: index * 0.05 }}
+              viewport={{ once: true, amount: 0.25 }}
+              className={`flex min-h-20 items-center justify-center border border-[#1e3551] bg-[#10243c] px-7 py-5 ${
+                index === 4 ? "w-full max-w-[670px]" : "w-full sm:w-[300px]"
+              }`}
+            >
+              <p className="text-center text-[14px] font-semibold leading-5 text-white">
+                {point}
+              </p>
+            </motion.article>
+          ))}
         </div>
-
-        <div className="container mx-auto px-6 lg:px-10 relative z-10">
-          {/* Section Title */}
-          <h2 className="text-sm uppercase tracking-widest text-cyan-300 font-bold text-center">
-            Compliance
-          </h2>
-
-          <h3 className="text-3xl lg:text-4xl font-extrabold text-center mt-2">
-            Transparency. Security. Regulatory Confidence.
-          </h3>
-
-          <p className="mt-6 text-lg text-slate-200 text-center max-w-3xl mx-auto">
-            As a FinCEN-registered MSB, White Stone Corp ensures compliance with
-            U.S. regulatory frameworks and banking expectations. Our
-            compliance-first approach guarantees that banks, regulators, and
-            clients trust our infrastructure.
-          </p>
-
-          {/* Compliance Cards */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {compliancePoints.map((point, idx) => (
-              <motion.div
-                key={point}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.2 }}
-                viewport={{ once: true }}
-                className="p-6 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md transition shadow-lg"
-              >
-                <p className="text-lg font-medium text-white text-center">
-                  {point}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

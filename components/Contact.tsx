@@ -1,52 +1,44 @@
-// File: components/Contact.tsx
-// -----------------------------
 "use client";
 
-import { Mail } from "lucide-react";
 import { motion } from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 bg-slate-50">
-      <div className="container mx-auto px-6 lg:px-10 text-center">
-        {/* Section Title */}
-        <h2 className="text-sm uppercase tracking-widest text-[#5b21b6] font-bold">
+    <section id="contact" className="bg-[#f7f9fd] px-5 py-20 sm:py-24">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.35 }}
+        className="mx-auto max-w-4xl text-center"
+      >
+        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#2f6df6]">
           Contact Us
-        </h2>
-
-        <h3 className="text-3xl lg:text-4xl font-extrabold text-slate-900 mt-2">
+        </p>
+        <h2 className="mx-auto mt-3 max-w-[340px] text-[24px] font-medium leading-[1.12] text-black sm:max-w-2xl sm:text-[38px]">
           Let’s Build the Future of Payments Together.
-        </h3>
-
-        <p className="mt-4 text-lg text-slate-600 max-w-xl mx-auto">
+        </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-[12px] leading-6 text-[#5e6b7f] sm:text-[13px]">
           Partner with White Stone Corp to unlock secure, compliant, and
           innovative money movement.
-          <br />
         </p>
 
-        {/* Email Label */}
-        <p className="mt-6 text-lg font-semibold text-slate-700">
+        <a
+          href="mailto:compliance@whitestonecorp.xyz"
+          className="mx-auto mt-9 flex h-10 w-10 items-center justify-center rounded-md border border-[#7fa5ff] bg-[#2f6df6] text-white shadow-[0_8px_20px_rgba(47,109,246,0.25)] transition hover:bg-[#255bd0]"
+          aria-label="Email White Stone Corp"
+        >
+          <Mail size={18} />
+        </a>
+        <p className="mt-8 text-[14px] font-medium text-[#07182d]">
           compliance@whitestonecorp.xyz
         </p>
-
-        {/* Large Email Icon */}
-        <motion.a
-          href="mailto:compliance@whitestonecorp.xyz"
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.3 }}
-          viewport={{ once: true }}
-          className="mt-12 inline-flex items-center justify-center w-32 h-32 rounded-full fintech-gradient text-white shadow-xl"
-        >
-          <Mail size={56} />
-        </motion.a>
-        <p className="mt-2 text-lg font-semibold text-slate-700">
-          📍 Registered Office: 1001 S Main St, Suite 500, Kalispell, MT 59901
+        <p className="mt-8 flex items-start justify-center gap-2 text-[12px] leading-5 text-[#5e6b7f]">
+          <MapPin size={13} className="mt-0.5 shrink-0 text-[#2f6df6]" />
+          <span>Registered Office: 1001 S Main St, Suite 500, Kalispell, MT 59901</span>
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

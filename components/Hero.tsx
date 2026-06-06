@@ -1,131 +1,74 @@
-// File: components/Hero.tsx
-// -----------------------------
-// "use client";
-// import { motion } from "framer-motion";
-// import Image from "next/image";
-
-// export default function Hero() {
-//   return (
-//     <section id="hero" className="relative pt-32 pb-20">
-//       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-//         <motion.div
-//           initial={{ x: -200, opacity: 0 }}
-//           animate={{ x: 0, opacity: 1 }}
-//           transition={{ duration: 1 }}
-//           className="absolute -left-24 -top-12 w-96 h-96 rounded-full fintech-gradient blur-3xl opacity-30"
-//         />
-//         <motion.div
-//           initial={{ x: 200, opacity: 0 }}
-//           animate={{ x: 0, opacity: 1 }}
-//           transition={{ duration: 1, delay: 0.2 }}
-//           className="absolute -right-24 bottom-10 w-80 h-80 rounded-3xl bg-ws-ice/70 blur-2xl rotate-12"
-//         />
-//       </div>
-
-//       <div className="container mx-auto px-6 lg:px-8 relative">
-//         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-//           <motion.div
-//             initial={{ opacity: 0, y: 20 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             transition={{ duration: 0.8 }}
-//           >
-//             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[#5b21b6] to-[#06b6d4] bg-clip-text text-transparent">
-//               Global Money Movement. Secure. Compliant. Future-Ready.
-//             </h1>
-//             <p className="mt-4 text-lg text-slate-600 max-w-xl">
-//               White Stone Corp is a FinCEN-registered MSB offering cross-border
-//               payments, digital asset settlements, and B2B treasury solutions
-//               for banks, fintechs, and corporates.
-//             </p>
-
-//             <div className="mt-6 flex gap-4">
-//               <a
-//                 href="#contact"
-//                 className="inline-flex items-center gap-3 px-6 py-3 rounded-md fintech-gradient text-white font-medium shadow-lg"
-//               >
-//                 Get in touch
-//               </a>
-//               <a
-//                 href="#services"
-//                 className="inline-flex items-center gap-3 px-6 py-3 rounded-md border border-slate-200 text-slate-800 bg-white/60 backdrop-blur-sm hover:shadow"
-//               >
-//                 Our services
-//               </a>
-//             </div>
-//           </motion.div>
-
-//       {/* Right-side illustration with glass cards */}
-//       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} className="relative">
-//         <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-//           <Image
-//             src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1200&q=80"
-//             alt="Global payments illustration"
-//             width={600}
-//             height={400}
-//             className="w-full h-80 object-cover"
-//           />
-//         </div>
-//         <div className="mt-6 grid grid-cols-2 gap-4">
-//           <div className="p-4 rounded-lg bg-white/60 backdrop-blur-lg border border-slate-200 shadow-md">
-//             <div className="text-xs text-slate-500">Registered</div>
-//             <div className="font-semibold">FinCEN MSB</div>
-//           </div>
-//           <div className="p-4 rounded-lg bg-white/60 backdrop-blur-lg border border-slate-200 shadow-md">
-//             <div className="text-xs text-slate-500">Capability</div>
-//             <div className="font-semibold">FBO Account Structures</div>
-//           </div>
-//         </div>
-//       </motion.div>
-//     </div>
-//   </div>
-// </section>
-
-//   );
-// }
-
 "use client";
-import { motion } from "framer-motion";
+
+import { ArrowLeftRight, WalletCards } from "lucide-react";
+import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden fintech-glow">
-      {/* Floating orb */}
-      <motion.div
-        className="absolute w-80 h-80 bg-white/20 rounded-full blur-3xl z-50"
-        animate={{ y: [0, -40, 0], x: [0, 40, 0] }}
-        transition={{ duration: 10, repeat: Infinity }}
+    <section
+      id="hero"
+      className="relative flex min-h-[817px] items-center justify-center overflow-hidden px-5 pt-[67px] text-white sm:min-h-[487px] lg:min-h-screen"
+    >
+      <Image
+        src="/hero.jpg"
+        alt="Global payments map"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[58%_50%] sm:object-center"
       />
+      <div className="absolute inset-0 bg-[#07182d]/55 sm:bg-[#07182d]/42" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(12,34,58,0.08),rgba(7,24,45,0.42)_68%,rgba(7,24,45,0.82))]" />
 
-      {/* Content */}
-      <div className="relative z-10 text-center max-w-6xl px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-3xl lg:text-5xl font-extrabold text-white leading-tight"
-        >
-          Powering the Future of <br />
-          <span className="bg-gradient-to-r from-yellow-300 to-cyan-400 bg-clip-text text-transparent">
-            Global Payments and Embedded Finance
+      <div className="absolute left-[9.7%] top-[23.2%] z-10 w-[178px] rounded-xl border border-white/10 bg-[#10243c]/58 p-4 shadow-2xl backdrop-blur-md sm:left-[10.8%] sm:top-[15.5%] sm:w-[132px] sm:rounded-md sm:p-3 lg:w-[158px]">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1c3f71]/70 text-[#76a8ff] sm:h-7 sm:w-7 sm:rounded-md">
+            <ArrowLeftRight size={15} />
           </span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-6 text-lg text-slate-100"
-        >
-          Secure. Compliant. Future-Ready.
+          <span className="text-[11px] font-bold uppercase text-[#8ea2ba] sm:text-[7px]">
+            X-Border Settlement
+          </span>
+        </div>
+        <p className="mt-2 pl-12 text-[13px] font-extrabold text-white sm:mt-1 sm:pl-10 sm:text-[9px]">
+          USD → BTC
+        </p>
+      </div>
 
-          
-        </motion.p>
-        <div className="mt-8 flex justify-center gap-4">
-          <button className="px-6 py-3 rounded-full fintech-gradient text-white shadow-lg hover:scale-105 transition">
+      <div className="absolute bottom-[15.7%] right-6 z-10 w-[151px] rounded-xl border border-white/10 bg-[#10243c]/54 p-5 shadow-2xl backdrop-blur-md sm:bottom-[21.8%] sm:right-[10.9%] sm:w-[100px] sm:rounded-md sm:p-3 lg:w-[118px]">
+        <div className="flex items-center justify-between gap-2">
+          <WalletCards size={22} className="text-[#75a8ff] sm:h-3.5 sm:w-3.5" />
+          <span className="bg-[#1d4378]/70 px-3 py-1 text-[9px] font-bold uppercase text-[#b6c8df] sm:px-2 sm:text-[6px]">
+            Secure
+          </span>
+        </div>
+        <p className="mt-5 text-[11px] font-medium text-[#8fa0b6] sm:mt-3 sm:text-[7px]">
+          Treasury Balance
+        </p>
+        <p className="mt-1 whitespace-nowrap text-[16px] font-extrabold text-[#aeb9c8] sm:text-[10px] lg:text-[12px]">
+          $4,281,000.00
+        </p>
+      </div>
+
+      <div className="relative z-10 mx-auto hidden w-full max-w-4xl text-center sm:block">
+        <h1 className="mx-auto max-w-[760px] text-[36px] font-extrabold leading-[0.98] tracking-normal text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] lg:text-[42px]">
+          Powering the Future of Global Payments and Embedded Finance
+        </h1>
+        <p className="mt-7 text-[10px] font-semibold text-white">
+          Secure. Compliant. Future-Ready.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#contact"
+            className="inline-flex h-8 min-w-28 items-center justify-center border border-[#7fa5ff] bg-[#2f6df6] px-5 text-[10px] font-bold text-white transition hover:bg-[#255bd0]"
+          >
             Get Started
-          </button>
-          <button className="px-6 py-3 rounded-full bg-white/20 text-white hover:bg-white/30 transition">
+          </a>
+          <a
+            href="#services"
+            className="inline-flex h-8 min-w-28 items-center justify-center border border-white bg-[#06172a]/30 px-5 text-[10px] font-bold text-white transition hover:bg-white hover:text-[#0b1c32]"
+          >
             Learn More
-          </button>
+          </a>
         </div>
       </div>
     </section>

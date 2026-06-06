@@ -1,64 +1,45 @@
-// File: components/About.tsx
 "use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+
+const aboutItems = [
+  {
+    title: "U.S. regulatory obligations (AML, KYC, BSA)",
+    img: "/images/compliance.jpg",
+  },
+  {
+    title: "Corporate treasury and settlement needs",
+    img: "/images/treasury.jpg",
+  },
+  {
+    title: "MSB-Bank partnerships, including FBO accounts",
+    img: "/images/fbo.jpg",
+  },
+  {
+    title: "Integration of crypto-to-fiat settlement layers",
+    img: "/images/crypto.avif",
+  },
+];
 
 export default function About() {
-  const timeline = [
-    {
-      title: "U.S. regulatory obligations (AML, KYC, BSA)",
-      desc: "",
-      img: "/images/compliance.jpg",
-    },
-    {
-      title: "Corporate treasury and settlement needs",
-      desc: "",
-      img: "/images/treasury.jpg",
-    },
-    {
-      title: "MSB–Bank partnerships, including FBO accounts",
-      desc: "",
-      img: "/images/fbo.jpg",
-    },
-    {
-      title: "Integration of crypto-to-fiat settlement layers",
-      desc: "",
-      img: "/images/crypto.jpg",
-    },
-  ];
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Track scroll position to update dots (mobile only)
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const cardWidth = container.clientWidth;
-      const index = Math.round(scrollLeft / cardWidth);
-      setActiveIndex(index);
-    };
-
-    container.addEventListener("scroll", handleScroll, { passive: true });
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <section id="about" className="relative py-24 bg-slate-50 overflow-hidden">
-      <div className="container mx-auto px-6 lg:px-10">
-        {/* Section Title */}
-        <div className="text-center mb-16">
-          <h2 className="text-sm uppercase tracking-widest text-[#5b21b6] font-bold">
+    <section id="about" className="bg-[#f7f9fd] px-5 py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.35 }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#2f6df6]">
             About Us
-          </h2>
-          <h3 className="text-3xl lg:text-4xl font-extrabold text-slate-900 mt-2">
+          </p>
+          <h2 className="mx-auto mt-3 max-w-[340px] text-[24px] font-medium leading-[1.08] text-black sm:max-w-3xl sm:text-[38px]">
             Trusted Infrastructure for Global Payments
-          </h3>
-          <p className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">
+          </h2>
+          <p className="mx-auto mt-6 max-w-[690px] text-[12px] leading-6 text-[#405066] sm:text-[13px]">
             White Stone Corp is a U.S.-registered Money Services Business (MSB),
             founded in Montana and registered with FinCEN (Financial Crimes
             Enforcement Network). We specialize in cross-border payments,
@@ -69,90 +50,41 @@ export default function About() {
             expertise lies in building compliant payment infrastructure that
             supports seamless, secure, and scalable financial operations.
           </p>
+        </motion.div>
+
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {aboutItems.map((item, index) => (
+            <motion.article
+              key={item.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              viewport={{ once: true, amount: 0.25 }}
+              className="border border-[#e0e6ef] bg-white px-6 pb-7 pt-4 text-center"
+            >
+              <div className="mx-auto mb-5 flex h-7 w-7 items-center justify-center rounded-md bg-[#e9f0ff]">
+                <span className="h-2 w-2 rounded-full bg-[#2f6df6]" />
+              </div>
+              <div className="relative h-24 w-full overflow-hidden bg-[#dfe6f1]">
+                <Image
+                  src={item.img}
+                  alt={item.title}
+                  fill
+                  sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 90vw"
+                  className="object-cover"
+                />
+              </div>
+              <h3 className="mx-auto mt-5 max-w-[220px] text-[15px] font-medium leading-5 text-black">
+                {item.title}
+              </h3>
+            </motion.article>
+          ))}
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Mobile: scrollable row */}
-          <div
-            ref={containerRef}
-            className="flex md:hidden overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide gap-6 px-2 pb-6"
-          >
-            {timeline.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.2 }}
-                viewport={{ once: true }}
-                className="flex-shrink-0 flex flex-col items-center text-center w-72 snap-center"
-              >
-                <div className="w-6 h-6 rounded-full fintech-gradient mb-6"></div>
-                <div className="w-full h-40 relative rounded-xl overflow-hidden shadow-lg mb-4">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <h4 className="text-xl font-semibold text-[#5b21b6]">
-                  {item.title}
-                </h4>
-                <p className="mt-2 text-slate-600">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Desktop: grid, no scroll */}
-          <div className="hidden md:grid md:grid-cols-4 gap-8 relative">
-            {/* Connector line */}
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-[#5b21b6] to-[#06b6d4] -z-10"></div>
-
-            {timeline.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.2 }}
-                viewport={{ once: true }}
-                className="flex flex-col items-center text-center"
-              >
-                <div className="w-6 h-6 rounded-full fintech-gradient mb-6"></div>
-                <div className="w-full h-40 relative rounded-xl overflow-hidden shadow-lg mb-4">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <h4 className="text-xl font-semibold text-[#5b21b6]">
-                  {item.title}
-                </h4>
-                <p className="mt-2 text-slate-600">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Scroll indicators (mobile only) */}
-          <div className="flex justify-center mt-4 md:hidden">
-            {timeline.map((_, idx) => (
-              <span
-                key={idx}
-                className={`mx-1 h-2 w-2 rounded-full transition-all duration-300 ${
-                  activeIndex === idx ? "bg-[#5b21b6] w-4" : "bg-slate-300"
-                }`}
-              />
-            ))}
-          </div>
-
-          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto">
-            Our leadership team brings decades of fintech and compliance
-            expertise, ensuring operational excellence and regulatory
-            confidence.
-          </p>
-        </div>
+        <p className="mx-auto mt-10 max-w-xl text-center text-[11px] leading-5 text-[#5e6b7f]">
+          Our leadership team brings decades of fintech and compliance
+          expertise, ensuring operational excellence and regulatory confidence.
+        </p>
       </div>
     </section>
   );

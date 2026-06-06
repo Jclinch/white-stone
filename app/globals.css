@@ -1,43 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
-  --foreground: #0f172a;
+  --background: #f6f8fc;
+  --foreground: #07182d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f9fafb;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
+  overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Reusable fintech gradient */
-.fintech-gradient {
-  background: linear-gradient(135deg, #5b21b6, #06b6d4);
+a {
+  text-decoration: none;
 }
 
-.fintech-glow {
-  background: linear-gradient(135deg, #06b6d4, #5b21b6, #ec4899);
-  background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
-}
-
-@keyframes gradientShift {
-  0% { background-position: 0% 50% }
-  50% { background-position: 100% 50% }
-  100% { background-position: 0% 50% }
+::selection {
+  background: #2f6df6;
+  color: white;
 }

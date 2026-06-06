@@ -1,4 +1,6 @@
 "use client";
+
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function ScrollToTop() {
@@ -8,35 +10,21 @@ export default function ScrollToTop() {
     const onScroll = () => {
       setVisible(window.scrollY > 300);
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <button
+      type="button"
       aria-label="Scroll to top"
-      onClick={handleClick}
-      className={`fixed right-6 bottom-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#5b21b6] text-white shadow-lg transition-opacity duration-300 ${
-        visible ? "opacity-100" : "opacity-0 pointer-events-none"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className={`fixed bottom-6 right-5 z-50 flex h-9 w-9 items-center justify-center border border-[#7fa5ff] bg-[#2f6df6] text-white shadow-lg transition duration-300 ${
+        visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-6 w-6"
-      >
-        <path d="M12 19V6" />
-        <path d="M5 12l7-7 7 7" />
-      </svg>
+      <ArrowUp size={16} />
     </button>
   );
 }
